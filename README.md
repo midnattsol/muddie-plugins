@@ -29,8 +29,9 @@ be switched off alone in the editor:
 - **Who comes and goes** (`movement.luau`), said short and kept (`hmov`), and
   a target: the first of your `nick x`, or `obj name`; told when it is in the
   room.
-- **Corrector** (`corrector.luau`): what other players write is read without
-  annoying signs nor the race after the name, without changing what is shown.
+- **Corrector** (`lib/corrector.luau`, a module the lists use): what other
+  players write is read without annoying signs nor the race after the name,
+  without changing what is shown.
 - **Keys as in VipMud** (`keys.luau`), off until you switch them on with
   `teclasrl`, or in the plugin's tab or the palette: Alt with u, i, o, j, k, l, 7, 8, 9, m,
   comma and period to walk (on the map too), Alt+1 and Alt+2 life and energy,
@@ -88,13 +89,13 @@ with every function in
 A plugin is a folder at the top level with:
 
 - `plugin.toml`: the name, a short description (`about`), the MUDs it is for
-  (`hosts` and `names`), and `muddie`, the oldest Muddie version that can
-  install it, as `X.Y.Z`.
+  (`hosts` and `names`), `api`, the API of scripts it is made for, and
+  `muddie`, the oldest Muddie version that can install it, as `X.Y.Z`.
 - `rules.toml` and `template.toml`: the rules it sets up and the profile
   template for the MUD.
-- one or more `*.luau` scripts.
+- one or more `*.luau` scripts, and its modules, if any, in `lib`.
 
-Nothing else, and no folders inside the plugin folder. Before you open a
+Nothing else, and no other folder inside the plugin folder. Before you open a
 pull request, run:
 
 ```sh
@@ -103,7 +104,7 @@ python3 tools/api.py     # checks the use of the API of Muddie, with luau-analyz
 python3 tools/pack.py    # builds plugins.zip in the repository root
 ```
 
-Both need Python 3.11 or later. Commit messages follow
+They need Python 3.11 or later, and api.py luau-analyze too. Commit messages follow
 [Conventional Commits](https://www.conventionalcommits.org/).
 
 ## Releases

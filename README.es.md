@@ -29,8 +29,9 @@ se puede apagar sola en el editor:
 - **Quién llega y se va** (`movement.luau`), dicho corto y guardado (`hmov`),
   y un objetivo: el primero de tu `nick x`, u `obj nombre`; se avisa cuando
   está en la sala.
-- **Corrector** (`corrector.luau`): lo que escriben otros jugadores se lee
-  sin signos que molestan ni la raza tras el nombre, sin cambiar lo que se ve.
+- **Corrector** (`lib/corrector.luau`, un módulo que usan las listas): lo que
+  escriben otros jugadores se lee sin signos que molestan ni la raza tras el
+  nombre, sin cambiar lo que se ve.
 - **Teclas como en VipMud** (`keys.luau`), apagadas hasta que las enciendas
   con `teclasrl`, o en la pestaña del plugin o la paleta: Alt con u, i, o, j, k, l, 7, 8, 9,
   m, coma y punto para caminar (también por el mapa), Alt+1 y Alt+2 la vida y
@@ -89,13 +90,14 @@ con cada función en
 Un plugin es una carpeta en el nivel superior con:
 
 - `plugin.toml`: el nombre, una descripción corta (`about`), los MUD para
-  los que es (`hosts` y `names`), y `muddie`, la versión más antigua de
-  Muddie que puede instalarlo, como `X.Y.Z`.
+  los que es (`hosts` y `names`), `api`, la API de scripts para la que está
+  hecho, y `muddie`, la versión más antigua de Muddie que puede instalarlo,
+  como `X.Y.Z`.
 - `rules.toml` y `template.toml`: las reglas que configura y la plantilla
   de perfil para el MUD.
-- uno o más scripts `*.luau`.
+- uno o más scripts `*.luau`, y sus módulos, si tiene, en `lib`.
 
-Nada más, y sin carpetas dentro de la carpeta del plugin. Antes de abrir una
+Nada más, y sin otras carpetas dentro de la carpeta del plugin. Antes de abrir una
 pull request, ejecuta:
 
 ```sh
@@ -104,7 +106,7 @@ python3 tools/api.py     # revisa el uso de la API de Muddie, con luau-analyze
 python3 tools/pack.py    # crea plugins.zip en la raíz del repositorio
 ```
 
-Ambos necesitan Python 3.11 o posterior. Los mensajes de commit siguen
+Necesitan Python 3.11 o posterior, y api.py también luau-analyze. Los mensajes de commit siguen
 [Conventional Commits](https://www.conventionalcommits.org/).
 
 ## Publicar versiones
