@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/midnattsol/muddie-plugins/compare/v0.2.0...v0.2.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* **reinos:** know tells by their shape, in one place ([7450efb](https://github.com/midnattsol/muddie-plugins/commit/7450efbe67e021ef835ef87ee18d3ff0a6131c73))
+
 ## [0.2.0](https://github.com/midnattsol/muddie-plugins/compare/v0.1.0...v0.2.0) (2026-11-28)
 
 
