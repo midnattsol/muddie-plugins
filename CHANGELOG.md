@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/midnattsol/muddie-plugins/compare/v0.2.1...v0.2.2) (2026-11-28)
+
+
+### Bug Fixes
+
+* **reinos:** say gmcp may be off, not that it always is ([5c55675](https://github.com/midnattsol/muddie-plugins/commit/5c55675a8758646ab3dbc6b195609d31b1350279))
+
 ## [0.2.1](https://github.com/midnattsol/muddie-plugins/compare/v0.2.0...v0.2.1) (2026-11-28)
 
 
