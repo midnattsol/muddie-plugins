@@ -52,6 +52,26 @@ or `ambiente`; with no figure, it is said. Who already has ScriptsRL can put
 the contents of its `sounds/RL` folder in the profile's `sounds` folder:
 those are played, and nothing is fetched.
 
+### How it is made
+
+Each script does one thing, and says at its top what and how:
+
+| Script | What it does |
+|---|---|
+| `reinos.luau` | What the MUD is asked to send over GMCP, and a list of the rest |
+| `states.luau` | The character's states, in the gauge Efectos |
+| `channels.luau` | Each channel in its tab |
+| `rooms.luau` | The map, and the player followed on it |
+| `prompting.luau` | Your prompts: learned, not read, and what comes after one on its line taken as a line of its own |
+| `aloud.luau` | What changes of the states, said |
+| `modes.luau`, `history.luau`, `movement.luau`, `life.luau`, `keys.luau`, `sounds.luau` | As above |
+
+And four modules, which make nothing by themselves and the scripts share:
+`phrases.luau`, everything the game writes that the plugin knows by its words,
+in one place, so that if Reinos changes how it says something it is changed
+there alone; `prompt.luau`, what a prompt is; `common.luau`, the mode and
+lists; and `corrector.luau`.
+
 ## Contributing
 
 How to make a plugin, step by step, and how to have an AI help:

@@ -52,6 +52,26 @@ la paleta, los cambia, y se recuerda. Cada grupo tiene su volumen, de 0 a
 poner el contenido de su carpeta `sounds/RL` en la carpeta `sounds` del
 perfil: se usan esos, y no se descarga nada.
 
+### Cómo está hecho
+
+Cada script hace una cosa, y dice al principio qué y cómo:
+
+| Script | Qué hace |
+|---|---|
+| `reinos.luau` | Lo que se pide al MUD por GMCP, y una lista del resto |
+| `states.luau` | Los estados del personaje, en el indicador Efectos |
+| `channels.luau` | Cada canal en su pestaña |
+| `rooms.luau` | El mapa, y seguirte por él |
+| `prompting.luau` | Tus prompts: aprendidos, sin leerse, y lo que llega detrás de uno en su línea, tomado como una línea propia |
+| `aloud.luau` | Lo que cambia de los estados, dicho |
+| `modes.luau`, `history.luau`, `movement.luau`, `life.luau`, `keys.luau`, `sounds.luau` | Como arriba |
+
+Y cuatro módulos, que no hacen nada por sí solos y que comparten los scripts:
+`phrases.luau`, todo lo que escribe el juego que el plugin reconoce por sus
+palabras, en un solo sitio, para que si Reinos cambia cómo dice algo se cambie
+ahí y en ningún otro; `prompt.luau`, qué es un prompt; `common.luau`, el modo y
+las listas; y `corrector.luau`.
+
 ## Contribuir
 
 Cómo hacer un plugin, paso a paso, y cómo ayudarse de una IA:
