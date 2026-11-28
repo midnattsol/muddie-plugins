@@ -20,6 +20,7 @@ type Made = {
     enabled: (self: Made) -> boolean,
     remove: (self: Made) -> boolean,
     left: (self: Made) -> number?,
+    check: (self: Made, on: boolean) -> boolean,
 }
 
 -- The groups of a pattern: by number, from 0, the whole match, and by name.
@@ -43,10 +44,10 @@ type Line = {
     read spans: { Span },
     hide: (self: Line) -> (),
     mute: (self: Line) -> (),
-    read: (self: Line, text: string, options: Heard?) -> (),
-    replace: (self: Line, text: string) -> boolean,
+    read: (self: Line, text: string | Texts, options: Heard?) -> (),
+    replace: (self: Line, text: string | Texts) -> boolean,
     paint: (self: Line, fg: Colour?, bg: Colour?) -> (),
-    link: (self: Line, command: string, options: { hint: string? }?) -> boolean,
+    link: (self: Line, command: string, options: { hint: (string | Texts)? }?) -> boolean,
     to_panel: (self: Line, name: string) -> (),
 }
 
@@ -77,7 +78,7 @@ declare function every(seconds: number, fn: () -> (), options: Switched?): Made
 -- Waiting.
 type Lines = { till: string?, count: number?, timeout: number? }
 declare wait: ((seconds: number) -> ())
-    & ((what: "line", pattern: string, options: { timeout: number?, prompt: boolean? }?) -> (Groups?, Line))
+    & ((what: "line", pattern: string, options: { timeout: number?, prompt: boolean? }?) -> (Groups?, Line?))
     & ((what: string, options: { [string]: any }?) -> ...any)
     & ((what: string, name: string, options: { [string]: any }?) -> ...any)
 declare function lines(options: Lines): () -> Line?
@@ -135,9 +136,11 @@ type GaugeSet = {
     kind: string?,
     colour: string?,
     off_colour: string?,
-    text: string?,
+    text: (string | Texts)?,
     steps: { { under: number, colour: string } }?,
-    items: { [any]: any }?,
+    -- Each effect: its name, or a table of what is told of it; or, by
+    -- name, whether it is on.
+    items: { string | { name: (string | Texts)?, about: (string | Texts)?, colour: string? } } | { [string]: boolean | { about: (string | Texts)?, colour: string? } }?,
     aloud: (Aloud | "lowest")?,
     always: boolean?,
     panel: string?,
@@ -149,8 +152,8 @@ type Gauges = {
     get: (name: string) -> Gauge?,
     all: () -> { Gauge },
     remove: (name: string, options: Switched?) -> (),
-    enable: (place: string) -> (),
-    disable: (place: string) -> (),
+    enable: (place: string) -> boolean,
+    disable: (place: string) -> boolean,
     toggle: (place: string) -> boolean,
     enabled: (place: string) -> boolean,
     places: () -> { string },
@@ -159,8 +162,8 @@ declare gauges: Gauges
 
 -- Switching what there is of a kind, by its place.
 type Kind = {
-    enable: (place: string) -> (),
-    disable: (place: string) -> (),
+    enable: (place: string) -> boolean,
+    disable: (place: string) -> boolean,
     toggle: (place: string) -> boolean,
     enabled: (place: string) -> boolean,
     places: () -> { string },
@@ -172,8 +175,8 @@ declare timers: Kind
 declare scripts: Kind
 -- Switching everything of every kind that carries a tag.
 type Tags = {
-    enable: (tag: string) -> (),
-    disable: (tag: string) -> (),
+    enable: (tag: string) -> boolean,
+    disable: (tag: string) -> boolean,
     toggle: (tag: string) -> boolean,
     enabled: (tag: string) -> boolean,
     all: () -> { string },
@@ -182,13 +185,13 @@ declare tags: Tags
 
 -- Panels, channels and sounds.
 type Panels = {
-    set: (name: string, text: string) -> (),
-    add: (name: string, text: string, options: Heard?) -> (),
+    set: (name: string, text: string | Texts) -> (),
+    add: (name: string, text: string | Texts, options: Heard?) -> (),
     clear: (name: string) -> (),
     size: (name: string?) -> { columns: number, rows: number }?,
 }
 type Channels = {
-    say: (name: string, text: string, options: { panel: string?, aloud: Aloud?, always: boolean? }?) -> (),
+    say: (name: string, text: string | Texts, options: { panel: string?, aloud: Aloud?, always: boolean? }?) -> (),
     open: (name: string, options: { panel: string? }?) -> (),
     close: (name: string) -> (),
     all: () -> { string },
@@ -216,7 +219,7 @@ declare function choose(items: { Choosable }, fn: (index: number?, text: string?
 declare clipboard: { set: (text: string) -> (), get: () -> string? }
 
 -- Something to do, offered in the palette; ticked, for a switch.
-declare function action(name: string | Texts, fn: ((on: boolean?) -> ())?, options: { checked: boolean?, map: boolean? }?): ()
+declare function action(name: string | Texts, fn: (on: boolean?) -> (), options: { checked: boolean?, map: boolean? }?): Made
 
 -- The session, and what is kept in it.
 type Session = {
@@ -225,9 +228,9 @@ type Session = {
     read profile: string?,
     read reader: boolean,
     read focused: boolean,
-    separator: any,
+    separator: string | false,
     input: string?,
-    game_aloud: boolean,
+    game_aloud: boolean?,
     completions: (name: string, words: { string }?) -> (),
     feed: (text: string) -> (),
 }
@@ -236,11 +239,11 @@ declare vars: { [string]: any }
 
 -- Muddie's shortcuts, by name: read, a list of keys; set, a key, a list of
 -- keys, false for none, or nil for those it had.
-type Shortcut = { name: string, place: string, about: string, keys: { string } }
+type Shortcut = { name: string, context: string, about: string, keys: { string } }
 declare shortcuts: { all: () -> { Shortcut }, [string]: any }
 
--- The map. A place is a room's number, or a mark or a name.
-type Place = number | string
+-- The map. A room is given by its number, a mark or a name.
+type RoomRef = number | string
 type Room = {
     id: number,
     name: string,
@@ -266,38 +269,38 @@ type MapTable = {
     persist: boolean?,
     learn: boolean?,
     language: string?,
-    directions: { [string]: string | { string } }?,
+    direction_words: { [string]: string | { string } }?,
     names: { region: string?, exits: string? }?,
     visit: (room: { [string]: any }) -> number,
     set_room: (room: { [string]: any }) -> number,
     arrive: (seen: Seen) -> number?,
     add: (seen: Seen) -> (number?, string),
-    here: (room: Place) -> boolean,
+    set_here: (room: RoomRef) -> boolean,
     candidates: () -> { number },
     clear: () -> (),
-    room: (room: Place?) -> Room?,
+    room: (room: RoomRef?) -> Room?,
     find: (text: string, options: { exact: boolean? }?) -> { number },
-    way: (to: Place, from: Place?) -> { string }?,
-    go: (to: Place) -> (),
+    way: (to: RoomRef, from: RoomRef?) -> { string }?,
+    go: (to: RoomRef) -> boolean,
     stop: () -> (),
-    failed: () -> (),
+    fail_move: () -> (),
     import: (address: string) -> (),
-    newer: (address: string, fn: () -> ()) -> (),
+    check_newer: (address: string, fn: () -> ()) -> (),
     count: () -> number,
-    exit: (from: Place, direction: string) -> Exit?,
+    exit: (from: RoomRef, direction: string) -> Exit?,
     edit_exit: (
-        from: Place,
+        from: RoomRef,
         direction: string,
-        changes: { to: Place?, cost: number?, blocked: boolean?, command: string? }
+        changes: { to: RoomRef?, cost: number?, blocked: boolean?, command: string? }
     ) -> boolean,
-    remove_exit: (from: Place, direction: string) -> boolean,
-    remove_room: (room: Place) -> boolean,
-    edit_room: (room: Place, changes: { [string]: any }) -> boolean,
+    remove_exit: (from: RoomRef, direction: string) -> boolean,
+    remove_room: (room: RoomRef) -> boolean,
+    edit_room: (room: RoomRef, changes: { [string]: any }) -> boolean,
     direction: (word: string) -> string?,
     marks: () -> { [string]: number },
-    mark: (name: string, room: Place?) -> boolean,
+    mark: (name: string, room: RoomRef?) -> boolean,
     areas: () -> { string },
-    id: (text: string) -> number,
+    id: (room: RoomRef) -> number?,
     tidy: (area: string?) -> (number, { now: Drawing, ["then"]: Drawing }?),
     undo: () -> boolean,
     show_area: (area: string) -> (),
