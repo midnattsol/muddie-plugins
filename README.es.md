@@ -17,7 +17,7 @@ se puede apagar sola en el editor:
 
 - **Modos de juego** (`modes.luau`): original, combate, experiencia e
   inactivo, cada uno lee más o menos del juego. Se cambian con `modo` (el
-  siguiente), `modo xp`, `modo?`, o desde la paleta.
+  siguiente), `modo xp`, `modo?`, o en la pestaña del plugin o la paleta.
   `silencio` deja de leer el juego y lo vuelve a leer.
 - **Listas** (`history.luau`): lo dicho en la sala (`hsala`), las telepatías
   (`htels`) y lo que pasa en combate (`heventos`), para recorrerlas y copiar
@@ -32,7 +32,7 @@ se puede apagar sola en el editor:
 - **Corrector** (`corrector.luau`): lo que escriben otros jugadores se lee
   sin signos que molestan ni la raza tras el nombre, sin cambiar lo que se ve.
 - **Teclas como en VipMud** (`keys.luau`), apagadas hasta que las enciendas
-  con `teclasrl` o desde la paleta: Alt con u, i, o, j, k, l, 7, 8, 9,
+  con `teclasrl`, o en la pestaña del plugin o la paleta: Alt con u, i, o, j, k, l, 7, 8, 9,
   m, coma y punto para caminar (también por el mapa), Alt+1 y Alt+2 la vida y
   la energía, F2 a F5 lo último de cada lista y con Mayúsculas la lista, F11
   el modo y F12 el silencio.
@@ -46,9 +46,9 @@ que se dice en la sala; quién llega y se va, por el lado por el que viene; el
 objetivo; los modos y el silencio. No son parte del plugin: Muddie descarga
 del repositorio de ScriptsRL solo los que se usan aquí, una vez, y los guarda.
 
-Están activados con lector de pantalla y desactivados sin él. `sonidos`, o
-la paleta, los cambia, y se recuerda. Cada grupo tiene su volumen, de 0 a
-100: `volumen alertas 40`, y `alertas`, `combate`, `mensajes`, `movimiento` o
+Están activados con lector de pantalla y desactivados sin él. `sonidos` los
+cambia, como la pestaña del plugin y la paleta. Cada grupo tiene su volumen,
+de 0 a 100, en la pestaña del plugin o con `volumen alertas 40`, y `alertas`, `combate`, `mensajes`, `movimiento` o
 `ambiente`; sin cifra, se dice cuál tiene. Quien ya tenga ScriptsRL puede
 poner el contenido de su carpeta `sounds/RL` en la carpeta `sounds` del
 perfil: se usan esos, y no se descarga nada.
@@ -67,7 +67,12 @@ Cada script hace una cosa, y dice al principio qué y cómo:
 | `aloud.luau` | Lo que cambia de los estados, dicho |
 | `modes.luau`, `history.luau`, `movement.luau`, `life.luau`, `keys.luau`, `sounds.luau` | Como arriba |
 
-Y cuatro módulos, que no hacen nada por sí solos y que comparten los scripts:
+Lo que eliges de él, el modo, los sonidos y sus volúmenes, las teclas y si el
+mapa aprende, está en su pestaña de **Plugins** del perfil, y tu IA también
+puede cambiarlo.
+
+Y cuatro módulos, en `lib`, que no hacen nada por sí solos y que comparten los
+scripts:
 `phrases.luau`, todo lo que escribe el juego que el plugin reconoce por sus
 palabras, en un solo sitio, para que si Reinos cambia cómo dice algo se cambie
 ahí y en ningún otro; `prompt.luau`, qué es un prompt; `common.luau`, el modo y

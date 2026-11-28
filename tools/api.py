@@ -81,7 +81,7 @@ def problems(script: Path, before: str) -> list[str]:
 def main() -> int:
     scripts = [Path(name) for name in sys.argv[1:]]
     if not scripts:
-        scripts = sorted(ROOT.glob("*/*.luau"))
+        scripts = sorted(ROOT.glob("*/*.luau")) + sorted(ROOT.glob("*/lib/*.luau"))
         scripts = [script for script in scripts if script.parent.name != "tools"]
     if not scripts:
         print("no scripts to check", file=sys.stderr)

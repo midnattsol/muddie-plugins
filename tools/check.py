@@ -3,7 +3,7 @@
 
 A plugin folder is a top-level directory that is not hidden and not
 `tools`. Each must hold only plugin.toml, rules.toml, template.toml and
-at least one .luau script, with no folders inside it. Exits 1 with one
+at least one .luau script, and its modules in lib, with no other folder. Exits 1 with one
 line per problem when anything is wrong, 0 otherwise.
 
 Needs Python 3.11 or later (tomllib). Standard library only.
@@ -86,8 +86,13 @@ def check_manifest(path: Path, errors: list[str]) -> None:
 
 def check_folder(folder: Path, errors: list[str]) -> None:
     for entry in sorted(folder.iterdir()):
-        if entry.is_dir():
-            errors.append(f"{entry}: folders are not allowed inside a plugin")
+        if entry.is_dir() and entry.name == "lib":
+            # Its modules, loaded by require alone: .luau files only.
+            for module in sorted(entry.iterdir()):
+                if module.suffix != ".luau" or not module.is_file():
+                    errors.append(f"{module}: lib holds only .luau modules")
+        elif entry.is_dir():
+            errors.append(f"{entry}: no folder but lib is allowed inside a plugin")
         elif entry.name in REQUIRED:
             continue
         elif entry.suffix == ".luau" and entry.is_file():

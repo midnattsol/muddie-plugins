@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build plugins.zip: one top-level folder per plugin.
 
-Only plugin.toml, rules.toml, template.toml and *.luau files are packed.
-Entries are sorted and carry a fixed timestamp and permissions, so the
+Only plugin.toml, rules.toml, template.toml, *.luau and lib/*.luau files
+are packed. Entries are sorted and carry a fixed timestamp and permissions, so the
 same sources always give the same bytes. The plugins are checked first
 with check.py, and nothing is written when a check fails.
 
@@ -26,6 +26,8 @@ FILE_MODE = 0o644
 def packed_files(folder: Path) -> list[Path]:
     names = ["plugin.toml", "rules.toml", "template.toml"]
     names += sorted(path.name for path in folder.glob("*.luau"))
+    # Its modules, in lib.
+    names += sorted(f"lib/{path.name}" for path in folder.glob("lib/*.luau"))
     return [folder / name for name in names]
 
 
@@ -47,7 +49,7 @@ def main() -> int:
     entries: list[tuple[str, Path]] = []
     for folder in folders:
         for path in packed_files(folder):
-            entries.append((f"{folder.name}/{path.name}", path))
+            entries.append((f"{folder.name}/{path.relative_to(folder).as_posix()}", path))
     entries.sort(key=lambda entry: entry[0])
 
     try:

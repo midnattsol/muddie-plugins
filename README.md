@@ -17,7 +17,7 @@ be switched off alone in the editor:
 
 - **Ways of playing** (`modes.luau`): original, combat, experience and idle,
   each reading more or less of the game. Changed with `modo` (the next),
-  `modo xp`, `modo?`, or from the palette. `silencio`
+  `modo xp`, `modo?`, or in the plugin's tab or the palette. `silencio`
   stops reading the game and reads it again.
 - **Lists** (`history.luau`): what was said in the room (`hsala`), the tells
   (`htels`) and what happens in a fight (`heventos`), to go through and copy
@@ -32,7 +32,7 @@ be switched off alone in the editor:
 - **Corrector** (`corrector.luau`): what other players write is read without
   annoying signs nor the race after the name, without changing what is shown.
 - **Keys as in VipMud** (`keys.luau`), off until you switch them on with
-  `teclasrl` or from the palette: Alt with u, i, o, j, k, l, 7, 8, 9, m,
+  `teclasrl`, or in the plugin's tab or the palette: Alt with u, i, o, j, k, l, 7, 8, 9, m,
   comma and period to walk (on the map too), Alt+1 and Alt+2 life and energy,
   F2 to F5 the last of each list and with Shift the list, F11 the mode and F12
   quiet.
@@ -46,9 +46,9 @@ what is said in the room; who comes and goes, to the side they come by; the
 target; the modes and quiet. They are not part of the plugin: Muddie fetches
 from ScriptsRL's repository only those played here, once, and keeps them.
 
-They are on with a screen reader, and off without. `sonidos`, or the palette,
-switches them, and it is remembered. Each group has its volume, from 0 to
-100: `volumen alertas 40`, and `alertas`, `combate`, `mensajes`, `movimiento`
+They are on with a screen reader, and off without. `sonidos` switches them,
+as the plugin's tab and the palette do. Each group has its volume, from 0 to
+100, in the plugin's tab or with `volumen alertas 40`, and `alertas`, `combate`, `mensajes`, `movimiento`
 or `ambiente`; with no figure, it is said. Who already has ScriptsRL can put
 the contents of its `sounds/RL` folder in the profile's `sounds` folder:
 those are played, and nothing is fetched.
@@ -67,8 +67,12 @@ Each script does one thing, and says at its top what and how:
 | `aloud.luau` | What changes of the states, said |
 | `modes.luau`, `history.luau`, `movement.luau`, `life.luau`, `keys.luau`, `sounds.luau` | As above |
 
-And four modules, which make nothing by themselves and the scripts share:
-`phrases.luau`, everything the game writes that the plugin knows by its words,
+What you choose of it, the mode, the sounds and their volumes, the keys and
+whether the map learns, is in its tab of the profile's **Plugins**, and your
+AI can change it too.
+
+And four modules, in `lib`, which make nothing by themselves and the scripts
+share: `phrases.luau`, everything the game writes that the plugin knows by its words,
 in one place, so that if Reinos changes how it says something it is changed
 there alone; `prompt.luau`, what a prompt is; `common.luau`, the mode and
 lists; and `corrector.luau`.
