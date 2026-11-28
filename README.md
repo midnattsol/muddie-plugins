@@ -89,8 +89,11 @@ with every function in
 A plugin is a folder at the top level with:
 
 - `plugin.toml`: the name, a short description (`about`), the MUDs it is for
-  (`hosts` and `names`), `api`, the API of scripts it is made for, and
-  `muddie`, the oldest Muddie version that can install it, as `X.Y.Z`.
+  (`hosts` and `names`), `api`, the API of scripts it is made for,
+  `muddie`, the oldest Muddie version that can install it, as `X.Y.Z`, and
+  `version`, its own, which each release puts there (add its plugin.toml to
+  `extra-files` in `release-please-config.json`). `depends` may name the
+  plugins it needs.
 - `rules.toml` and `template.toml`: the rules it sets up and the profile
   template for the MUD.
 - one or more `*.luau` scripts, and its modules, if any, in `lib`.

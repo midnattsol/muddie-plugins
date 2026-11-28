@@ -83,6 +83,19 @@ def check_manifest(path: Path, errors: list[str]) -> None:
     if not isinstance(muddie, str) or not VERSION.match(muddie):
         errors.append(f"{path}: 'muddie' must be a version X.Y.Z, got {muddie!r}")
 
+    version = manifest.get("version")
+    if version is not None and not (isinstance(version, str) and VERSION.match(version)):
+        errors.append(f"{path}: 'version' must be a version X.Y.Z, got {version!r}")
+
+    depends = manifest.get("depends")
+    if depends is not None and not (
+        isinstance(depends, list) and all(non_empty_text(name) for name in depends)
+    ):
+        errors.append(f"{path}: 'depends' must be a list of plugin folders")
+    for name in depends if isinstance(depends, list) else []:
+        if isinstance(name, str) and not (path.parent.parent / name / "plugin.toml").is_file():
+            errors.append(f"{path}: it depends on {name!r}, which is no plugin here")
+
 
 def check_folder(folder: Path, errors: list[str]) -> None:
     for entry in sorted(folder.iterdir()):
@@ -137,6 +150,18 @@ def main() -> int:
         else Path(__file__).resolve().parent.parent
     )
     folders, errors = check_plugins(root)
+    # Each plugin's version is put in its plugin.toml by each release.
+    config = root / "release-please-config.json"
+    if config.is_file():
+        import json
+
+        kept = {
+            entry.get("path")
+            for entry in json.loads(config.read_text(encoding="utf-8"))["packages"]["."].get("extra-files", [])
+        }
+        for folder in folders:
+            if f"{folder.name}/plugin.toml" not in kept:
+                errors.append(f"{folder.name}: add its plugin.toml to extra-files in release-please-config.json")
     if errors:
         for error in errors:
             print(f"error: {error}", file=sys.stderr)

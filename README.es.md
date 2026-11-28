@@ -91,8 +91,10 @@ Un plugin es una carpeta en el nivel superior con:
 
 - `plugin.toml`: el nombre, una descripción corta (`about`), los MUD para
   los que es (`hosts` y `names`), `api`, la API de scripts para la que está
-  hecho, y `muddie`, la versión más antigua de Muddie que puede instalarlo,
-  como `X.Y.Z`.
+  hecho, `muddie`, la versión más antigua de Muddie que puede instalarlo,
+  como `X.Y.Z`, y `version`, la suya, que pone cada release (añade su
+  plugin.toml a `extra-files` en `release-please-config.json`). `depends`
+  puede nombrar los plugins que necesita.
 - `rules.toml` y `template.toml`: las reglas que configura y la plantilla
   de perfil para el MUD.
 - uno o más scripts `*.luau`, y sus módulos, si tiene, en `lib`.
