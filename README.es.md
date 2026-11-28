@@ -10,8 +10,9 @@ mano. English: [README.md](README.md).
 
 ## Reinos de Leyenda
 
-Sus indicadores, canales en pestañas y mapa, por GMCP (escribe en el juego
-`consentir gmcp on`). Además, para jugar de oído, cada parte en su script, que
+Sus indicadores, canales en pestañas y mapa, por GMCP. Si tu personaje aún no
+lo tiene activado, escribe una vez en el juego `consentir gmcp on`: se queda
+guardado, y el plugin te avisa si no llega nada. Además, para jugar de oído, cada parte en su script, que
 se puede apagar sola en el editor:
 
 - **Modos de juego** (`modes.luau`): original, combate, experiencia e

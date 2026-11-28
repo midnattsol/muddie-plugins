@@ -10,8 +10,9 @@ Español: [README.es.md](README.es.md).
 
 ## Reinos de Leyenda
 
-Its gauges, channels in tabs and map, over GMCP (type `consentir gmcp on` in
-the game). Besides, to play by ear, each part in its own script, which can
+Its gauges, channels in tabs and map, over GMCP. If your character does not
+have it on yet, type `consentir gmcp on` in the game once: it is kept, and the
+plugin tells you if nothing comes. Besides, to play by ear, each part in its own script, which can
 be switched off alone in the editor:
 
 - **Ways of playing** (`modes.luau`): original, combat, experience and idle,
