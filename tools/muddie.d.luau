@@ -46,6 +46,7 @@ type Line = {
     mute: (self: Line) -> (),
     read: (self: Line, text: string | Texts, options: Heard?) -> (),
     replace: (self: Line, text: string | Texts) -> boolean,
+    split: (self: Line) -> boolean,
     paint: (self: Line, fg: Colour?, bg: Colour?) -> (),
     link: (self: Line, command: string, options: { hint: (string | Texts)? }?) -> boolean,
     to_panel: (self: Line, name: string) -> (),
@@ -309,3 +310,7 @@ declare map: MapTable
 
 -- Which Muddie, and which API: within one, nothing is taken away.
 declare muddie: { read api: number, read version: string }
+
+-- Where the script running is: its place, the folder of it, and the
+-- plugin it is of.
+declare script: { read place: string, read folder: string, read plugin: string? }
