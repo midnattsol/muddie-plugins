@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.3.0](https://github.com/midnattsol/muddie-plugins/compare/v0.2.2...v0.3.0) (2026-11-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* **reinos:** declare its settings, keep its own, use Muddie 0.8.0
+* **reinos:** offer the map's actions as any other
+
+### Features
+
+* **reinos:** declare its settings, keep its own, use Muddie 0.8.0 ([671d15f](https://github.com/midnattsol/muddie-plugins/commit/671d15fc365aebb2dd5aefe7b93a8032a26318fc))
+* **reinos:** follow choices whoever changes them ([0461caf](https://github.com/midnattsol/muddie-plugins/commit/0461caf6ed7f96a353b81503119533db5ae31231))
+* **reinos:** offer the map's actions as any other ([40e5592](https://github.com/midnattsol/muddie-plugins/commit/40e55924f47dfdb75cc062afc0fd31b4a9fadb5b))
+* **reinos:** say its own version, kept by each release ([c427ede](https://github.com/midnattsol/muddie-plugins/commit/c427ede8d68ab5aaad3fe5390227b0eec03055b2))
+* **reinos:** say the API it is made for ([dffcdc6](https://github.com/midnattsol/muddie-plugins/commit/dffcdc60131fbdc11b8dc47482ad39cd4490b25e))
+
+
+### Bug Fixes
+
+* **reinos:** say a mode only when there is one ([80722c2](https://github.com/midnattsol/muddie-plugins/commit/80722c22b418f344802d35f652c39d2020d145b1))
+* **reinos:** take a room stuck to the prompt apart from it ([049c874](https://github.com/midnattsol/muddie-plugins/commit/049c8742e73a70f1a99bc5a3b963111323067b8e))
+
 ## [0.2.2](https://github.com/midnattsol/muddie-plugins/compare/v0.2.1...v0.2.2) (2026-11-28)
 
 
